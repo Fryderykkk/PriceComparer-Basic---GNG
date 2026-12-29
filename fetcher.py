@@ -1,5 +1,6 @@
 import csv
 from pathlib import Path
+import requests
 
 WATCHLIST = Path(__file__).with_name("watchlist.csv")
 
@@ -12,3 +13,12 @@ def wczytaj_liste(sciezka=WATCHLIST):
     except FileNotFoundError:
         print(f"Brak pliku: {sciezka}")
         return []
+
+def pobierz_strone(url):
+    try:
+        odpowiedz = requests.get(url, timeout=10)
+        odpowiedz.raise_for_status()
+        return odpowiedz.text
+    except requests.RequestException as blad:
+        print(f"Błąd pobierania {url}: {blad}")
+        return None
